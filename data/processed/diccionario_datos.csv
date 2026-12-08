@@ -1,0 +1,18 @@
+variable,tipo,descripcion,origen
+ano,entero,Año de la solicitud,Original
+mes,entero,Mes de la solicitud (1–12),Original
+solicitante,texto,Entidad o persona que solicita la dispensa,Original; espacios limpiados
+beneficiario,texto,Entidad o proyecto beneficiado,Original; espacios limpiados; vacío → NA
+moneda,texto,"Moneda del valor CIF (ISO 4217: USD, HNL)",Recodificada desde US$ / LPS
+tipo_solicitante,texto,Tipo de solicitud (cortado a 25 caracteres en el origen),Original; vacío → NA
+valor_cif_suma,decimal,"Valor CIF (costo, seguro y flete) de la mercancía, en la moneda indicada",Convertido a número
+sub_tipo_dispensa,texto,Subtipo o programa de la dispensa,Espacios limpiados; mayúsculas
+resolucion,texto,CON LUGAR / SIN LUGAR / APROBACION PARCIAL / PENDIENTE,Prefijo numérico eliminado
+covid19,texto,Marca de relación con COVID-19 en el origen (SI/NO),Mayúsculas; vacío → NA
+fecha,fecha,Primer día del mes (ano-mes-01),Derivada
+periodo,texto,FUERA DE SERIE / PRE-PANDEMIA / PANDEMIA (2020-03 a 2021-12) / POST-PANDEMIA,Derivada
+en_serie_analisis,booleano,True si la fecha es desde 2017,Indicador
+moneda_valida,booleano,False si el código de moneda no es USD ni HNL,Indicador
+es_valor_cero,booleano,True si valor_cif_suma = 0,Indicador
+es_duplicado_exacto,booleano,True si la fila repite exactamente otra anterior,Indicador
+es_atipico,booleano,True si el valor supera Q3 + 3·IQR (log10) dentro de su moneda,Indicador

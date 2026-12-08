@@ -1,0 +1,24 @@
+id,columna,problema,filas_afectadas,evidencia,decision
+P01,beneficiario,Nombres con ';' (el separador del archivo) sin comillas: la línea queda con campos de más,146,"AMPLIACIÓN SUBESTACIÓN ELÉCTRICA TONCONTÍN 230/13.8 KV, 50 MVA; AMPLIACIÓN SUBESTACIÓN ELÉCTRICA SIGUATEPEQUE 138KV/34.5 KV, 50 MVA Y AMPLIACIÓN SUBES","Al cargar, volver a unir los campos sobrantes en beneficiario"
+P02,beneficiario,Comillas sin pareja,128,"['PROYECTO HIDROELECTRICO ""RIO ULUAS O MATARRAS FASE I Y II¨']",Leer las comillas como texto normal; no se modifican
+P03,(archivo),Codificación cp1252 en lugar de UTF-8,44195,,Leer con la codificación correcta y exportar a UTF-8
+P04,Unnamed: 10,Columna sin nombre y completamente vacía (';' sobrante al final de cada línea),44195,columna 'Unnamed: 10',Eliminar la columna
+P05,moneda,Código de moneda no reconocido,1,"[['EMBAJADA DE COSTA RICA', 'EU']]",No se adivina la moneda; se marca moneda_valida = False
+P06,valor_cif_suma,Valor CIF igual a cero,7,"<StringArray>
+[                                    'VARIOS',
+ 'VENTA PREVIO PAGO FUNCIONARIO DE ORGANISMO',
+   'DIPLOMATICOS Y FUNCIONARIOS DE EMBAJAD",Conservar y marcar es_valor_cero = True
+P07,solicitante,Espacios al inicio/final o dobles; categorías distintas: 2573 → 2519 al limpiarlos,6010,"LA·ASOCIACION··CAPACITACION·EDUCACION,·PRODUCCION,·UNIFICACION,·DESARROLLO,·ORGANIZACION··/·CEPUDO",Quitar espacios sobrantes
+P08,beneficiario,Espacios al inicio/final o dobles; categorías distintas: 6239 → 6185 al limpiarlos,3766,"LA·ASOCIACION··CAPACITACION.,·EDUCACION·PRODUCCION,·UNIFICACION,·DESARROLLO,·Y·ORGANIZACION",Quitar espacios sobrantes
+P09,tipo_solicitante,Espacios al inicio/final o dobles; categorías distintas: 24 → 24 al limpiarlos,2,IGLESIA·/·CONFRATERNIDAD·,Quitar espacios sobrantes
+P10,sub_tipo_dispensa,Espacios al inicio/final o dobles; categorías distintas: 228 → 214 al limpiarlos,1748,VENTA··PREVIO·PAGO·DE·VEHICULO·ADQUIRIDO·CON·PERMISO·ESPECIAL·DE·IMP.·TEMP.,Quitar espacios sobrantes
+P11,resolucion,La misma categoría aparece con y sin código numérico (p. ej. 'CON LUGAR' y '1 - CON LUGAR'),5197,"<StringArray>
+['1 - CON LUGAR', '3 - APROBACION PARCIAL', '2 - SIN LUGAR']
+Length: 3, dtype: str",Quitar el prefijo numérico
+P12,covid19,Valores vacíos,774,,Convertir a valor faltante (NA)
+P13,covid19,Solo 13 registros marcados 'SI': la variable no permite identificar el efecto de la pandemia,13,,No usar como variable principal; comparar periodos por fecha
+P14,tipo_solicitante,Texto cortado a 25 caracteres en el origen,7981,SOLICITUD DE VENTA DE VEH,No se puede recuperar; se documenta en el diccionario de datos
+P15,tipo_solicitante,Valores vacíos,1121,,Convertir a valor faltante (NA)
+P16,(todas),Filas idénticas a otra fila anterior en todas las columnas,2134,,Marcar es_duplicado_exacto = True; decidir en el análisis
+P17,ano,Años sin datos: 2002–2010,0,"[2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010]",Analizar solo 2017 en adelante; marcar los años anteriores como fuera de serie
+P18,mes,Años con meses sin registros,12985,"{2001: 3, 2020: 11, 2022: 9, 2023: 10, 2024: 11, 2026: 10}","Comparar por promedios mensuales, no por totales anuales"

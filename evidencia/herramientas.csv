@@ -1,0 +1,6 @@
+herramienta,version,uso
+Python,3.12.10,Lenguaje de programación
+pandas,3.1.2,"Lectura, limpieza y exportación de datos"
+NumPy,2.5.5,Cálculos numéricos (valores atípicos)
+Jupyter Notebook,-,Entorno de ejecución y documentación del proceso
+hashlib (SHA-256),biblioteca estándar,Huella digital para verificar la integridad de los archivos

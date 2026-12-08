@@ -1,0 +1,17 @@
+paso,columna,accion,justificacion,filas_afectadas,resuelve
+T01,Unnamed: 10,Eliminar columna vacía,No contiene información,44195,P04
+T02,"beneficiario, moneda, tipo_solicitante, valor_cif_suma, sub_tipo_dispensa, resolucion, covid19",Correr valores una columna a la derecha; beneficiario queda vacío,No se detectaron filas desplazadas en este archivo,0,
+T03,"solicitante, beneficiario, moneda, tipo_solicitante, sub_tipo_dispensa, resolucion, covid19",Quitar espacios al inicio/final y espacios dobles,Evitar que una misma categoría se cuente como dos,11526,"P07, P08, P09, P10"
+T04,"moneda, tipo_solicitante, sub_tipo_dispensa, resolucion, covid19",Convertir a mayúsculas,Uniformar categorías ('No' y 'NO' son la misma),43877,
+T05,resolucion,Quitar prefijo numérico ('1 - CON LUGAR' → 'CON LUGAR'),Dos codificaciones de la misma categoría,5197,P11
+T06,moneda,Recodificar US$ → USD y LPS → HNL (ISO 4217),Usar el estándar internacional de códigos de moneda,44194,
+T07,moneda_valida,Crear indicador (False = código no reconocido),No se adivina la moneda; se deja a decisión del análisis,1,P05
+T08,valor_cif_suma,Convertir texto a número decimal,Permitir cálculos,44195,
+T09,es_valor_cero,Crear indicador de valor CIF igual a cero,Conservar el registro pero poder excluirlo de análisis de valor,7,P06
+T10,"beneficiario, tipo_solicitante, covid19",Texto vacío → valor faltante (NA),Distinguir 'sin dato' de un valor real,1895,"P12, P15"
+T11,"ano, mes → fecha",Convertir a entero y crear fecha (primer día del mes),Permitir series de tiempo mensuales,44195,
+T12,periodo,Clasificar en PRE / PANDEMIA (2020-03 a 2021-12) / POST,Variable principal para responder la pregunta de investigación,44195,
+T13,en_serie_analisis,Marcar registros desde 2017,El análisis se limita a 2017 en adelante; los registros anteriores se conservan marcados,16791,P17
+T14,es_duplicado_exacto,Crear indicador de fila repetida,No hay número de expediente para saber si es error o solicitud legítima,2134,P16
+T15,es_atipico,"Crear indicador de valor extremo (> Q3 + 3·IQR en log10, por moneda)",Los extremos distorsionan totales y promedios; se conservan para análisis de sensibilidad,27,
+T16,(todas),"Reordenar columnas: originales primero, luego derivadas e indicadores",Facilitar la lectura,44195,
